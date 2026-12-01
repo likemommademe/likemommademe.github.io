@@ -2,6 +2,8 @@
 
 Riassunto di tutto quello che abbiamo deciso e costruito per il sito portfolio e il suo pannello (CMS): struttura, file, servizi usati e prossimi passi. GitHub e il collegamento del Mac sono in `riassunto-github.md`.
 
+Ogni lavoro fatto con Jarvis si annota in registro-lavori.md
+
 ---
 
 ## 1. In breve
