@@ -182,6 +182,7 @@ I progetti in **bozza** non compaiono da nessuna parte sul sito.
 | File | A cosa serve |
 |---|---|
 | `README.md`, `.gitignore` | File di servizio della repo |
+| `favicon.svg`, `site.webmanifest` | Icona del portfolio (L color carta su nero con il quadratino rosa), diversa da quella dell'app Dieta in `/Dieta/`. È collegata in `_layouts/default.html`, `admin/`, `lab/` e `prove/` con `?v=20261201`: se si cambia l'icona va aumentato quel numero |
 | `riassunto-github.md` | Riassunto di GitHub e del collegamento del Mac. Escluso dal sito |
 | `riassunto-cms.md` | Questo riassunto. È escluso dal sito, ma la repo è pubblica: per questo qui non ci sono chiavi né password |
 

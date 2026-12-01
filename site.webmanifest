@@ -1,0 +1,12 @@
+{
+  "name": "LIKEMOMMADEME",
+  "short_name": "LIKEMOMMADEME",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#121414",
+  "theme_color": "#121414",
+  "icons": [
+    { "src": "/favicon.svg?v=20261201", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

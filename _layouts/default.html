@@ -15,6 +15,9 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {% if anteprima %}<meta property="og:image" content="{{ anteprima | absolute_url }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Icona del portfolio (diversa da quella dell'app Dieta, che sta sullo stesso dominio in /Dieta/). Cambia ?v= se cambi l'icona -->
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}?v=20261201">
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}?v=20261201">
   <script>
     // Giorno o notte: la scelta salvata, altrimenti quella del sistema. Prima del CSS, così non c'è il lampo.
     (function () {
