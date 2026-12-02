@@ -38,6 +38,17 @@ execution_en: |
   - **It uses the Mac like a person**: it proposes a plan, waits for my yes and then acts. Publishing online? Only after a spoken confirmation.
 galleria:
   - type: "sezione"
+    titolo: "Come funziona"
+    titolo_en: "How it works"
+    testo: "Trenta secondi di Jarvis al lavoro: ti ascolta, pensa, risponde con i sottotitoli e i widget, poi passa al cervello del Mac."
+    testo_en: "Thirty seconds of Jarvis at work: it listens, thinks, answers with subtitles and widgets, then hands over to the Mac's own brain."
+  - type: "video"
+    link: "/assets/uploads/jarvis-demo.mp4"
+    titolo: "Jarvis dal vivo"
+    titolo_en: "Jarvis live"
+    didascalia: "Registrato dalla sua finestra: la scheda di un neurone, l'ascolto, la risposta di Claude in viola e quella del Mac in ciano."
+    didascalia_en: "Recorded from its own window: a neuron's card, listening, Claude's answer in violet and the Mac's in cyan."
+  - type: "sezione"
     titolo: "La sfera"
     titolo_en: "The sphere"
     testo: "Il cuore di Jarvis: migliaia di particelle che respirano e cambiano colore a seconda di chi sta pensando."
