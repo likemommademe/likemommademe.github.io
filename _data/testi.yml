@@ -170,6 +170,9 @@ progetto:
   work: Work
   il_progetto: Il progetto
   cliente: Cliente
+  azienda: Azienda
+  scuola: Scuola
+  ruolo: Ruolo
   settore: Settore
   categoria: Categoria
   anno: Anno

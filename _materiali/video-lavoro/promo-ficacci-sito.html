@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ficacci, il sito: promo</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=block">
+<style>
+  html, body { margin: 0; background: #121414; }
+  #stage { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #121414; color: #F4EFE7; font-family: "Cabinet Grotesk", system-ui, sans-serif; }
+  #cam { position: absolute; inset: 0; transform-origin: 800px 470px; }
+  #hook { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-weight: 800; font-size: 92px; line-height: .98; letter-spacing: -.04em; }
+  #hook .w { display: inline-block; overflow: hidden; vertical-align: top; margin: 0 .12em; padding-bottom: .08em; }
+  #hook .w > span { display: inline-block; }
+  #hook .key { color: #9FC25A; }
+  #pc { position: absolute; left: 260px; top: 120px; width: 1080px; }
+  #lid { position: relative; width: 1080px; height: 690px; border-radius: 30px; background: #0a0b0b; box-shadow: 0 0 0 2px #2c2f2f inset, 0 50px 110px rgba(0,0,0,.6); }
+  #screen { position: absolute; left: 28px; top: 28px; width: 1024px; height: 640px; border-radius: 8px; overflow: hidden; background: #fff; }
+  #screen img { position: absolute; left: 0; top: 0; width: 1024px; height: 640px; display: block; }
+  #base { position: relative; margin: 0 -90px; height: 26px; border-radius: 0 0 30px 30px; background: linear-gradient(#d9dbde, #a8abb0); }
+  #base::before { content: ""; position: absolute; left: 50%; top: 0; width: 180px; height: 10px; margin-left: -90px; border-radius: 0 0 10px 10px; background: #8d9095; }
+  #tag { position: absolute; left: 70px; top: 52px; font-weight: 700; font-size: 22px; letter-spacing: .02em; display: flex; align-items: center; gap: 12px; }
+  #tag i { width: 10px; height: 10px; border-radius: 50%; background: #9FC25A; }
+  #tag span { display: inline-block; }
+  #end { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #logo { width: 300px; height: auto; display: block; }
+  #cta { margin-top: 34px; font-weight: 500; font-size: 36px; letter-spacing: -.01em; }
+  #cta b { color: #9FC25A; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam">
+    <div id="hook"></div>
+    <div id="pc">
+      <div id="lid"><div id="screen"><img id="scr" alt=""></div></div>
+      <div id="base"></div>
+    </div>
+  </div>
+  <div id="tag"><i></i><span id="tagt"></span></div>
+  <div id="end"><img id="logo" src="logo.png" alt=""><div id="cta">Il nuovo sito, presto su <b>ficacci.com</b></div></div>
+</div>
+<script>
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
+const io = x => { x = clamp(x, 0, 1); return x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2; };
+const $ = id => document.getElementById(id);
+
+const H = ['Dalle', 'radici', 'della', 'tradizione,', '<br>', 'nasce', 'il', 'futuro.'];
+$('hook').innerHTML = H.map(w => w === '<br>' ? '<br>' : `<span class="w"><span class="${w === 'futuro.' ? 'key' : ''}">${w}</span></span>`).join('');
+const words = [...document.querySelectorAll('#hook .w > span')];
+
+// Tratti della registrazione: [inizio, fine, velocità, etichetta]
+const SEG = [
+  [0.5, 9.6, 1, 'Home'], [10, 20, 2, 'Home'], [27, 33, 2, 'Home'],
+  [36, 46, 2, 'Azienda'], [48, 56, 2, 'Prodotti'], [58, 65, 2, 'Prodotti'],
+  [66, 67.5, 1, 'Ricette'], [70, 76, 2, 'Ricette'], [78, 86, 2, 'Cultivar'],
+];
+let FR = []; // {f, t}
+const T_IN = 5.2;                 // il sito parte quando il portatile è in posizione
+const SITE = SEG.reduce((s, g) => s + (g[1] - g[0]) / g[2], 0);
+const T_END = T_IN + SITE;        // poi la chiusura
+const DUR = T_END + 4.2;
+window.DUR = DUR;
+
+function srcAt(u) { // u = secondi dentro il montaggio del sito
+  let acc = 0;
+  for (const [a, b, v, lab] of SEG) { const d = (b - a) / v; if (u < acc + d || lab === SEG[SEG.length - 1][3] && b === SEG[SEG.length - 1][1]) { const k = clamp(u - acc, 0, d); return { t: a + k * v, lab, local: k / d, d }; } acc += d; }
+}
+function frameAt(t) { let lo = 0, hi = FR.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (FR[m].t <= t) lo = m; else hi = m - 1; } return FR[lo].f; }
+
+window.seek = async function (t) {
+  // frase iniziale: una parola ogni 0,32 s
+  words.forEach((w, i) => { const k = ease((t - .3 - i * .32) / .55); w.style.transform = `translateY(${(1 - k) * 110}%)`; });
+  const out = io((t - 3.6) / 1.1);
+  $('hook').style.transform = `translateY(${-out * 260}px)`; $('hook').style.opacity = 1 - out;
+  // portatile: sale da sotto
+  const up = io((t - 3.7) / 1.5), down = io((t - T_END) / 1.1);
+  $('pc').style.transform = `translateY(${(1 - up) * 820 + down * 900}px)`;
+  // avvicinamento lento per tutto il film, si allenta nel finale
+  const z = lerp(1, 1.07, clamp((t - T_IN) / SITE, 0, 1));
+  $('cam').style.transform = `scale(${z})`;
+  // schermo
+  const u = clamp(t - T_IN, 0, SITE - .001), s = srcAt(u);
+  const img = $('scr'), f = frameAt(s.t);
+  if (img.dataset.f !== f) { img.dataset.f = f; img.src = f; await img.decode().catch(() => {}); }
+  // etichetta della pagina
+  const tagIn = io((t - T_IN) / .6) * (1 - io((t - T_END + .4) / .5));
+  $('tag').style.opacity = tagIn; $('tagt').textContent = s.lab;
+  // chiusura
+  const e = ease((t - T_END - .5) / 1.1);
+  $('end').style.opacity = e; $('end').style.transform = `translateY(${(1 - e) * 40}px)`;
+};
+window.load = async (frames) => { FR = frames; await document.fonts.ready; await seek(0); return DUR; };
+</script>
+</body>
+</html>
