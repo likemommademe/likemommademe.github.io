@@ -32,8 +32,8 @@ galleria:
   - type: sezione
     titolo: Il profilo
     titolo_en: The profile
-    testo: Il profilo @ficacci_olive com'è oggi su Instagram: ricette, prodotti, recensioni e feste.
-    testo_en: The @ficacci_olive profile as it is today on Instagram: recipes, products, reviews and holidays.
+    testo: "Il profilo @ficacci_olive com'è oggi su Instagram: ricette, prodotti, recensioni e feste."
+    testo_en: "The @ficacci_olive profile as it is today on Instagram: recipes, products, reviews and holidays."
   - type: foto
     immagine: /assets/uploads/ficacci-social-instagram.webp
     titolo: Il feed
