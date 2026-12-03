@@ -25,6 +25,12 @@
   #logo { width: 300px; height: auto; display: block; }
   #cta { margin-top: 34px; font-weight: 500; font-size: 36px; letter-spacing: -.01em; }
   #cta b { color: #9FC25A; font-weight: 800; }
+  #ph { position: absolute; left: 150px; top: 150px; width: 300px; height: 630px; border-radius: 46px; background: #0a0b0b; box-shadow: 0 0 0 2px #2c2f2f inset, 0 40px 90px rgba(0,0,0,.6); }
+  #mscreen { position: absolute; left: 12px; top: 12px; width: 276px; height: 606px; border-radius: 36px; overflow: hidden; background: #fff; }
+  #mscreen img { position: absolute; left: 0; top: 0; width: 276px; height: 597px; display: block; }
+  #isl { position: absolute; left: 50%; top: 10px; width: 84px; height: 24px; margin-left: -42px; border-radius: 12px; background: #000; z-index: 2; }
+  #cur { position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 4; pointer-events: none; opacity: 0; }
+  #ring { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 4px solid #9FC25A; z-index: 3; opacity: 0; }
 </style>
 </head>
 <body>
@@ -32,9 +38,10 @@
   <div id="cam">
     <div id="hook"></div>
     <div id="pc">
-      <div id="lid"><div id="screen"><img id="scr" alt=""><img id="scr2" alt="" style="opacity:0"></div></div>
+      <div id="lid"><div id="screen"><img id="scr" alt=""><img id="scr2" alt="" style="opacity:0"><div id="ring"></div><svg id="cur" viewBox="0 0 22 22"><path d="M3 2l15 9-6.5 1.5L8.5 19z" fill="#121414" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
       <div id="base"></div>
     </div>
+    <div id="ph"><div id="mscreen"><img id="mscr" alt=""><img id="mscr2" alt="" style="opacity:0"></div><div id="isl"></div></div>
   </div>
   <div id="tag"><i></i><span id="tagt"></span></div>
   <div id="end"><img id="logo" src="../rec/logo.png" alt=""><div id="cta">Il nuovo sito, presto su <b>ficacci.com</b></div></div>
@@ -49,25 +56,29 @@ const H = ['Dalle', 'radici', 'della', 'tradizione,', '<br>', 'nasce', 'il', 'fu
 $('hook').innerHTML = H.map(w => w === '<br>' ? '<br>' : `<span class="w"><span class="${w === 'futuro.' ? 'key' : ''}">${w}</span></span>`).join('');
 const words = [...document.querySelectorAll('#hook .w > span')];
 
-// Tratti della registrazione: [pagina, inizio, fine, etichetta]
+// Tratti: computer [clip, inizio, fine], telefono [clip, inizio, fine] o null, etichetta
 const SEG = [
-  ['home', 0, 14.5, 'Home'], ['home', 28, 33.5, 'Home'],
-  ['azienda', 4, 10.5, 'Azienda'], ['azienda', 13.5, 16.3, 'Azienda'],
-  ['retail', 2.5, 8.3, 'Prodotti'], ['cerignola', 0.2, 3.8, 'Prodotti'],
-  ['ricette', 1, 7, 'Ricette'], ['zuppetta', 0.3, 3.3, 'Ricette'],
+  [['intro', 0, 6.6], null, 'Home'],
+  [['home', 15.6, 18.4], null, 'Home'],
+  [['home', 28, 32], null, 'Home'],
+  [['azienda', 4, 10.5], ['azienda', 1.5, 9.5], 'Azienda'],
+  [['azienda', 13.5, 16.3], ['azienda', 12, 16.5], 'Azienda'],
+  [['retail2', 0.8, 16.2], ['retail', 0, 10.2], 'Prodotti'],
+  [['cerignola', 0.2, 3.8], ['cerignola', 0.5, 6], 'Prodotti'],
+  [['ricette', 1, 6], ['ricette', 0.5, 7.5], 'Ricette'],
+  [['zuppetta', 0.3, 3.3], ['zuppetta', 0.5, 7], 'Ricette'],
+  [['concorso', 1.5, 6.5], ['concorso', 0, 8], 'Concorso'],
 ];
-let FR = {};
-const XF = .4;                    // dissolvenza tra un tratto e l'altro
-const T_IN = 5.2;
-const SITE = SEG.reduce((s, g) => s + (g[2] - g[1]), 0);
-const T_END = T_IN + SITE;
-const DUR = T_END + 4.2;
-window.DUR = DUR;
-function srcAt(u) {
-  let acc = 0;
-  for (let i = 0; i < SEG.length; i++) { const [n, a, b, lab] = SEG[i]; const d = b - a; if (u < acc + d || i === SEG.length - 1) { const k = Math.min(u - acc, d); return { i, n, t: a + k, lab, k }; } acc += d; }
-}
+let FR = {}, CUR = null;
+const XF = .4, T_IN = 5.2;
+const LEN = SEG.map(g => g[0][2] - g[0][1]);
+const SITE = LEN.reduce((a, b) => a + b, 0);
+const T_END = T_IN + SITE, DUR = T_END + 4.2; window.DUR = DUR;
+const START = []; { let acc = 0; for (const l of LEN) { START.push(acc); acc += l; } }
+const T_SPLIT = T_IN + START[3];   // da qui entra il telefono
+function srcAt(u) { for (let i = SEG.length - 1; i >= 0; i--) if (u >= START[i] || i === 0) { const k = Math.min(u - START[i], LEN[i]); return { i, k }; } }
 function frameAt(n, t) { const L = FR[n]; let lo = 0, hi = L.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (L[m].t <= t) lo = m; else hi = m - 1; } return L[lo].f; }
+const dT = (g, k) => g[0][1] + k, mT = (g, k) => g[1][1] + (k / (g[0][2] - g[0][1])) * (g[1][2] - g[1][1]);
 async function setImg(img, f) { if (img.dataset.f !== f) { img.dataset.f = f; img.src = f; await img.decode().catch(() => {}); } }
 
 window.seek = async function (t) {
@@ -77,16 +88,32 @@ window.seek = async function (t) {
   $('hook').style.transform = `translateY(${-out * 260}px)`; $('hook').style.opacity = 1 - out;
   // portatile: sale da sotto
   const up = ease((t - 3.5) / 1.9), down = io((t - T_END) / 1.1);
-  $('pc').style.transform = `translateY(${(1 - up) * 820 + down * 900}px)`;
   // avvicinamento lento per tutto il film, si allenta nel finale
   const z = lerp(1, 1.07, clamp((t - T_IN) / SITE, 0, 1));
   $('cam').style.transform = `scale(${z})`;
-  // schermo, con la dissolvenza dal tratto precedente
-  const u = clamp(t - T_IN, 0, SITE - .001), s = srcAt(u);
-  await setImg($('scr'), frameAt(s.n, s.t));
-  const B = $('scr2');
-  if (s.i > 0 && s.k < XF) { const p = SEG[s.i - 1]; await setImg(B, frameAt(p[0], p[2])); B.style.opacity = 1 - io(s.k / XF); }
-  else B.style.opacity = 0;
+  // posizione: portatile al centro, poi a destra con il telefono a sinistra
+  const sp = io((t - T_SPLIT + .6) / 1.2) * (1 - io((t - T_END + .2) / 1.0));
+  $('pc').style.transform = `translate(${sp * 190}px, ${(1 - up) * 820 + down * 900 + sp * 40}px) scale(${1 - sp * .2})`;
+  $('pc').style.transformOrigin = '50% 40%';
+  $('ph').style.transform = `translateY(${(1 - sp) * 860}px)`;
+  const u = clamp(t - T_IN, 0, SITE - .001), s = srcAt(u), g = SEG[s.i];
+  await setImg($('scr'), frameAt('d:' + g[0][0], dT(g, s.k)));
+  const B = $('scr2'), MB = $('mscr2');
+  if (s.i > 0 && s.k < XF) { const p = SEG[s.i - 1]; await setImg(B, frameAt('d:' + p[0][0], p[0][2])); B.style.opacity = 1 - io(s.k / XF); } else B.style.opacity = 0;
+  const gm = g[1] || SEG[3][1], km = g[1] ? s.k : 0;
+  await setImg($('mscr'), frameAt('m:' + gm[0], g[1] ? mT(g, km) : gm[1]));
+  if (g[1] && s.i > 3 && s.k < XF) { const p = SEG[s.i - 1]; await setImg(MB, frameAt('m:' + p[1][0], p[1][2])); MB.style.opacity = 1 - io(s.k / XF); } else MB.style.opacity = 0;
+  // cursore nel catalogo Retail
+  const cu = $('cur'), ri = $('ring');
+  if (g[0][0] === 'retail2' && CUR) {
+    const tw = CUR.t0 + dT(g, s.k); let a = CUR.cur[0];
+    for (const c of CUR.cur) { if (c.w <= tw) a = c; else break; }
+    const sc = 1024 / 1440; cu.style.opacity = Math.min(1, s.k / .4, (LEN[s.i] - s.k) / .4);
+    cu.style.transform = `translate(${a.x * sc}px, ${a.y * sc}px)`;
+    const lc = CUR.cur.filter(c => c.click && c.w <= tw).pop();
+    const dc = lc ? tw - lc.w : 9; ri.style.opacity = dc < .7 ? 1 - dc / .7 : 0;
+    if (lc) ri.style.transform = `translate(${lc.x * sc}px, ${lc.y * sc}px) scale(${.7 + dc * 2})`;
+  } else { cu.style.opacity = 0; ri.style.opacity = 0; }
   // etichetta della pagina
   const tagIn = io((t - T_IN) / .6) * (1 - io((t - T_END + .4) / .5));
   $('tag').style.opacity = tagIn; $('tagt').textContent = s.lab;
@@ -94,7 +121,7 @@ window.seek = async function (t) {
   const e = ease((t - T_END - .5) / 1.1);
   $('end').style.opacity = e; $('end').style.transform = `translateY(${(1 - e) * 40}px)`;
 };
-window.load = async (frames) => { FR = frames; await document.fonts.ready; await seek(0); return DUR; };
+window.load = async (frames, cur) => { FR = frames; CUR = cur; await document.fonts.ready; await seek(0); return DUR; };
 </script>
 </body>
 </html>
