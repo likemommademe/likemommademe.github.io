@@ -64,6 +64,7 @@ galleria:
     titolo_en: The full homepage
     didascalia: Tre generazioni, i passaggi dalla raccolta alla tavola, i due cataloghi, i mercati, le cultivar, le ricette e il concorso.
     didascalia_en: Three generations, the steps from harvest to table, the two catalogues, the markets, the cultivars, the recipes and the contest.
+    formato: grande
   - type: sezione
     titolo: Computer e telefono
     titolo_en: Desktop and mobile
