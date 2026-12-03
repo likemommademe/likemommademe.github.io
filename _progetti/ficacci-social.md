@@ -21,19 +21,31 @@ concept_en: |-
 
   For the **holidays** the tone changes every time, but the product stays at the centre: olives in a bowl wearing the Befana's hat, the tray coming out of the Black Friday lettering, chocolate olives under the tree.
 execution: |-
-  - **Recensioni Amazon**: cinque prodotti, ognuno con il suo post prodotto e il suo post recensione. Le recensioni sono quelle dei clienti su Amazon, con nome e data.
+  - **Recensioni Amazon**: una serie di cinque prodotti, ognuno con il suo post prodotto e il suo post recensione; qui ne trovi due. Le recensioni sono quelle dei clienti su Amazon, con nome e data.
   - **Feste**: Befana, Black Friday con gli sconti su Amazon, Natale in due versioni, una illustrata e una fotografica.
   - **Fiere**: gli annunci per le fiere in Italia e all'estero sono raccolti nel progetto [Ficacci, le fiere](/progetti/ficacci-fiere/).
 execution_en: |-
-  - **Amazon reviews**: five products, each with its product post and its review post. The reviews are the customers' own on Amazon, with name and date.
+  - **Amazon reviews**: a series of five products, each with its product post and its review post; two of them are shown here. The reviews are the customers' own on Amazon, with name and date.
   - **Holidays**: Befana, Black Friday with the Amazon deals, Christmas in two versions, one illustrated and one photographic.
   - **Trade fairs**: the announcements for fairs in Italy and abroad are collected in the [Ficacci, the trade fairs](/progetti/ficacci-fiere/) project.
 galleria:
   - type: sezione
+    titolo: Il profilo
+    titolo_en: The profile
+    testo: Il feed di @ficacci_olive con i post del progetto, e un post aperto come lo vedi scorrendo.
+    testo_en: The @ficacci_olive feed with the project's posts, and one post open as you see it while scrolling.
+  - type: foto
+    immagine: /assets/uploads/ficacci-social-instagram.webp
+    titolo: Il feed
+    titolo_en: The feed
+    didascalia: Fiere, feste e recensioni, una accanto all'altra.
+    didascalia_en: Fairs, holidays and reviews, side by side.
+    formato: grande
+  - type: sezione
     titolo: Le recensioni
     titolo_en: The reviews
-    testo: Il prodotto da una parte, le parole di chi l'ha comprato dall'altra. Un colore per ogni prodotto.
-    testo_en: The product on one side, the words of the people who bought it on the other. One colour per product.
+    testo: Il prodotto da una parte, le parole di chi l'ha comprato dall'altra. Due coppie della serie, un colore per ogni prodotto.
+    testo_en: The product on one side, the words of the people who bought it on the other. Two pairs from the series, one colour per product.
   - type: foto
     immagine: /assets/uploads/ficacci-recensione-gaetax4-1.webp
     titolo: Olive di Gaeta DOP
@@ -61,55 +73,6 @@ galleria:
     titolo_en: The review
     didascalia: "Una recensione arrivata dagli Stati Uniti, in inglese."
     didascalia_en: "A review from the United States, in English."
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-pt-1.webp
-    titolo: Olive Itrana e Cerignola
-    titolo_en: Itrana and Cerignola olives
-    didascalia: Due vaschette, due colori, un solo post.
-    didascalia_en: Two trays, two colours, one post.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-pt-2.webp
-    titolo: La recensione
-    titolo_en: The review
-    didascalia: Lilla e verde insieme, come le due olive.
-    didascalia_en: Lilac and green together, like the two olives.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-tartinobe1.webp
-    titolo: Ricetta tipica siciliana
-    titolo_en: Traditional Sicilian recipe
-    didascalia: Il blu notte e le ombre delle persiane.
-    didascalia_en: Midnight blue and the shadows of shutters.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-tartinobe2.webp
-    titolo: La recensione
-    titolo_en: The review
-    didascalia: Lo stesso blu, la stessa luce.
-    didascalia_en: The same blue, the same light.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-casetta1.webp
-    titolo: Confezioni lupini e olive
-    titolo_en: Lupin and olive gift boxes
-    didascalia: La confezione regalo, color sabbia.
-    didascalia_en: The gift box, in sand.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-casetta2.webp
-    titolo: Cosa c'è dentro
-    titolo_en: What's inside
-    didascalia: Otto vaschette, otto colori.
-    didascalia_en: Eight trays, eight colours.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-recensione-casetta3.webp
-    titolo: La recensione
-    titolo_en: The review
-    didascalia: «Ottima idea regalo.»
-    didascalia_en: "\"A great gift idea.\""
     formato: meta
   - type: sezione
     titolo: Le feste
