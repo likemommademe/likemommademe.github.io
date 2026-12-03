@@ -32,14 +32,14 @@ galleria:
   - type: sezione
     titolo: Il profilo
     titolo_en: The profile
-    testo: Il feed di @ficacci_olive con i post del progetto, e un post aperto come lo vedi scorrendo.
-    testo_en: The @ficacci_olive feed with the project's posts, and one post open as you see it while scrolling.
+    testo: Il profilo @ficacci_olive com'è oggi su Instagram: ricette, prodotti, recensioni e feste.
+    testo_en: The @ficacci_olive profile as it is today on Instagram: recipes, products, reviews and holidays.
   - type: foto
     immagine: /assets/uploads/ficacci-social-instagram.webp
     titolo: Il feed
     titolo_en: The feed
-    didascalia: Fiere, feste e recensioni, una accanto all'altra.
-    didascalia_en: Fairs, holidays and reviews, side by side.
+    didascalia: Il profilo e il feed, con le ricette accanto ai post dei prodotti.
+    didascalia_en: The profile and the feed, with recipes next to the product posts.
     formato: grande
   - type: sezione
     titolo: Le recensioni
