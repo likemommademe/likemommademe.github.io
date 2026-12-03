@@ -45,8 +45,8 @@ galleria:
   - type: sezione
     titolo: Il sito
     titolo_en: The website
-    testo: "Il sito online, dentro un portatile: l'intro con la parola Ficacci, la home, l'azienda, i prodotti, le ricette e le cultivar."
-    testo_en: "The live website, inside a laptop: the intro with the word Ficacci, the homepage, the company, the products, the recipes and the cultivars."
+    testo: "Il sito online, dentro un portatile: l'intro con la parola Ficacci, la home, l'azienda, i prodotti e le ricette."
+    testo_en: "The live website, inside a laptop: the intro with the word Ficacci, the homepage, the company, the products and the recipes."
   - type: video
     link: /assets/uploads/ficacci-sito-promo.mp4
     titolo: Il sito in movimento
@@ -56,88 +56,64 @@ galleria:
   - type: sezione
     titolo: L'azienda
     titolo_en: The company
-    testo: Chi è Ficacci, da dove viene e dove lavora.
-    testo_en: Who Ficacci is, where it comes from and where it works.
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-anteprima-homepage-monitor.webp
-    titolo: L'intro
-    titolo_en: The intro
-    didascalia: Una parola sola, con dentro il video dell'azienda.
-    didascalia_en: A single word, with the company's video inside it.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-chi-siamo-monitor.webp
-    titolo: Chi siamo
-    titolo_en: About us
-    didascalia: Il racconto parte dallo stabilimento, tra le colline.
-    didascalia_en: The story starts from the plant, among the hills.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-la-nostra-storia-monitor.webp
-    titolo: La nostra storia
-    titolo_en: Our story
-    didascalia: I vecchi barattoli e le etichette di una volta.
-    didascalia_en: Old jars and the labels of the past.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-struttura-monitor.webp
-    titolo: La struttura
-    titolo_en: The plant
-    didascalia: Lo stabilimento di Castel Madama.
-    didascalia_en: The Castel Madama plant.
-    formato: meta
+    testo: La pagina Chi siamo, con le due animazioni che raccontano i numeri.
+    testo_en: The About page, with the two animations that tell the numbers.
+  - type: video
+    link: /assets/uploads/ficacci-sito-azienda-monitor.mp4
+    titolo: Una crescita costante
+    titolo_en: Steady growth
+    didascalia: "Il grafico del fatturato si disegna da sinistra a destra, dal 2014 al 2026; poi la mappa colora i paesi in cui arrivano le olive."
+    didascalia_en: "The revenue chart draws itself from left to right, from 2014 to 2026; then the map colours the countries the olives reach."
   - type: sezione
-    titolo: Prodotti e ricette
-    titolo_en: Products and recipes
-    testo: Due cataloghi, le cultivar e le ricette della community.
-    testo_en: Two catalogues, the cultivars and the community's recipes.
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-prodotti-monitor.webp
     titolo: I prodotti
     titolo_en: The products
-    didascalia: "Olive per ogni canale, in ogni formato: 174 referenze."
-    didascalia_en: "Olives for every channel, in every format: 174 products."
+    testo: Dal catalogo Retail alla singola gamma, fino alla scheda di un prodotto.
+    testo_en: From the Retail catalogue to a single range, down to one product page.
+  - type: video
+    link: /assets/uploads/ficacci-sito-retail-monitor.mp4
+    titolo: Il catalogo Retail
+    titolo_en: The Retail catalogue
+    didascalia: Una gamma dopo l'altra, ognuna con la sua foto su fondo chiaro.
+    didascalia_en: One range after another, each with its photo on a light background.
     formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-retail-mini-trio-in-carta-210-monitor.webp
+  - type: video
+    link: /assets/uploads/ficacci-sito-fresche-monitor.mp4
+    titolo: Olive Fresche
+    titolo_en: Olive Fresche
+    didascalia: "«Trenta modi di dire oliva»: le vaschette della gamma in un carosello."
+    didascalia_en: "\"Thirty ways to say olive\": the range's trays in a carousel."
+    formato: meta
+  - type: video
+    link: /assets/uploads/ficacci-sito-cerignola-monitor.mp4
     titolo: La scheda prodotto
     titolo_en: The product page
-    didascalia: Il Mini Trio in carta, su un bianco pieno di luce.
-    didascalia_en: The paper Mini Trio, on a white full of light.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-cultivar-monitor.webp
-    titolo: Le cultivar
-    titolo_en: The cultivars
-    didascalia: Italia, Spagna, Grecia, con le olive in lavorazione sullo sfondo.
-    didascalia_en: Italy, Spain, Greece, with olives being processed in the background.
-    formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-ricette-monitor.webp
+    didascalia: Le olive verdi Cerignola, i motivi per sceglierle, gli altri prodotti della gamma e le ricette.
+    didascalia_en: Green Cerignola olives, the reasons to choose them, the other products in the range and the recipes.
+  - type: sezione
+    titolo: Ricette e concorso
+    titolo_en: Recipes and contest
+    testo: Le ricette dei food blogger e il concorso che premia chi le vota.
+    testo_en: The food bloggers' recipes and the contest that rewards those who vote for them.
+  - type: video
+    link: /assets/uploads/ficacci-sito-ricette-monitor.mp4
     titolo: Le ricette
     titolo_en: The recipes
-    didascalia: Un mosaico di piatti dei food blogger.
-    didascalia_en: A mosaic of the food bloggers' dishes.
+    didascalia: Il mosaico dei piatti, poi le ricette una per una.
+    didascalia_en: The mosaic of dishes, then the recipes one by one.
     formato: meta
-  - type: sezione
-    titolo: Dove trovarle
-    titolo_en: Where to find them
-    testo: I negozi e i giornali che parlano di Ficacci.
-    testo_en: The shops, and the press that writes about Ficacci.
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-dove-acquistare-monitor.webp
-    titolo: Dove acquistare
-    titolo_en: Where to buy
-    didascalia: Un supermercato illustrato e i numeri dei punti vendita.
-    didascalia_en: An illustrated supermarket and the number of stores.
+  - type: video
+    link: /assets/uploads/ficacci-sito-zuppetta-monitor.mp4
+    titolo: Una ricetta
+    titolo_en: A recipe
+    didascalia: Tempi, porzioni, i voti dei lettori e il prodotto Ficacci da usare.
+    didascalia_en: Times, servings, readers' votes and the Ficacci product to use.
     formato: meta
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-parlano-di-noi-monitor.webp
-    titolo: Parlano di noi
-    titolo_en: Press
-    didascalia: La rassegna stampa, con gli articoli più recenti in verde.
-    didascalia_en: The press review, with the latest articles on green.
-    formato: meta
+  - type: video
+    link: /assets/uploads/ficacci-sito-concorso-monitor.mp4
+    titolo: Il concorso
+    titolo_en: The contest
+    didascalia: "«Vota la ricetta, vinci le nostre olive»: il vincitore della settimana e come partecipare."
+    didascalia_en: "\"Vote for the recipe, win our olives\": the winner of the week and how to take part."
 seo_descrizione: "Il nuovo sito di Ficacci Olive Co.: un'intro con il video dentro il nome, i cataloghi Retail e Food service, le cultivar e le ricette."
 seo_descrizione_en: "The new Ficacci Olive Co. website: an intro with the video inside the name, the Retail and Food service catalogues, the cultivars and the recipes."
 ordine: 17
