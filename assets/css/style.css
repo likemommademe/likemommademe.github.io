@@ -1020,6 +1020,7 @@ html.js [data-rivela].is-in { opacity: 1; transform: none; }
   .cs-head > * { grid-column: 1 / -1; }
   .cs-gal__riga { grid-template-columns: minmax(0, 1fr); }
   .cs-gal__riga > .cs-media > img, .cs-gal__riga > .cs-media .video--file video { aspect-ratio: auto; }
+  .cs-gal__riga > .cs-media--tel { width: 66%; justify-self: center; }
   .cs-pn { grid-template-columns: minmax(0, 1fr); }
   .cs-pn__a, .cs-pn__a--succ { grid-template-areas: "freccia txt img"; padding: 20px 0; text-align: left; }
   .cs-pn__a--prec { border-right: 0; border-bottom: 1px solid var(--line); }

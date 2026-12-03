@@ -54,73 +54,85 @@ galleria:
     didascalia: Una navigazione vera, con i banner del catalogo che si agganciano e il passaggio alla griglia.
     didascalia_en: A real browsing session, with the catalogue banners snapping into place and the switch to the grid.
   - type: sezione
-    titolo: La homepage
-    titolo_en: The homepage
-    testo: Tutta la home, dall'apertura alle certificazioni.
-    testo_en: The whole homepage, from the opening to the certifications.
-  - type: foto
-    immagine: /assets/uploads/ficacci-sito-home-intera.webp
-    titolo: La home, tutta intera
-    titolo_en: The full homepage
-    didascalia: Tre generazioni, i passaggi dalla raccolta alla tavola, i due cataloghi, i mercati, le cultivar, le ricette e il concorso.
-    didascalia_en: Three generations, the steps from harvest to table, the two catalogues, the markets, the cultivars, the recipes and the contest.
-    formato: grande
-  - type: sezione
     titolo: Computer e telefono
     titolo_en: Desktop and mobile
     testo: Le pagine principali, una accanto all'altra.
     testo_en: The main pages, side by side.
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-azienda-fatturato.webp
+    immagine: /assets/uploads/ficacci-sito-azienda-fatturato-computer.webp
     titolo: Una crescita costante
     titolo_en: Steady growth
     didascalia: Il fatturato dal 2014 al 2026, disegnato da sinistra a destra.
     didascalia_en: Revenue from 2014 to 2026, drawn from left to right.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-azienda-mappa.webp
+    immagine: /assets/uploads/ficacci-sito-azienda-fatturato-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-azienda-mappa-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-azienda-mappa-computer.webp
     titolo: Le olive viaggiano lontano
     titolo_en: Olives travel far
     didascalia: La mappa dei paesi in cui arrivano le olive Ficacci.
     didascalia_en: The map of the countries Ficacci olives reach.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-retail.webp
+    immagine: /assets/uploads/ficacci-sito-retail-computer.webp
     titolo: Il catalogo Retail
     titolo_en: The Retail catalogue
     didascalia: Le gamme nella vista a schede.
     didascalia_en: The ranges in the card view.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-fresche.webp
+    immagine: /assets/uploads/ficacci-sito-retail-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-fresche-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-fresche-computer.webp
     titolo: Olive Fresche
     titolo_en: Olive Fresche
     didascalia: '«Trenta modi di dire oliva»: le vaschette della gamma.'
     didascalia_en: '"Thirty ways to say olive": the trays of the range.'
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-cerignola.webp
+    immagine: /assets/uploads/ficacci-sito-cerignola-computer.webp
     titolo: La scheda prodotto
     titolo_en: The product page
     didascalia: Le olive verdi Cerignola, con cultivar, origine e formato.
     didascalia_en: Green Cerignola olives, with cultivar, origin and size.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-ricette.webp
+    immagine: /assets/uploads/ficacci-sito-cerignola-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-ricette-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-ricette-computer.webp
     titolo: Le ricette
     titolo_en: The recipes
     didascalia: Il mosaico dei piatti dei food blogger.
     didascalia_en: The mosaic of the food bloggers' dishes.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-zuppetta.webp
+    immagine: /assets/uploads/ficacci-sito-zuppetta-computer.webp
     titolo: Una ricetta
     titolo_en: A recipe
     didascalia: La zuppetta di mare con zucca, cozze e olive, con il prodotto da usare.
     didascalia_en: The seafood soup with pumpkin, mussels and olives, with the product to use.
     formato: meta
   - type: foto
-    immagine: /assets/uploads/ficacci-sito-concorso.webp
+    immagine: /assets/uploads/ficacci-sito-zuppetta-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-concorso-telefono.webp
+    formato: meta
+  - type: foto
+    immagine: /assets/uploads/ficacci-sito-concorso-computer.webp
     titolo: Il concorso
     titolo_en: The contest
     didascalia: «Vota la ricetta, vinci le nostre olive» e il vincitore della settimana.

@@ -25,7 +25,7 @@
   #logo { width: 300px; height: auto; display: block; }
   #cta { margin-top: 34px; font-weight: 500; font-size: 36px; letter-spacing: -.01em; }
   #cta b { color: #9FC25A; font-weight: 800; }
-  #ph { position: absolute; left: 150px; top: 150px; width: 300px; height: 630px; border-radius: 46px; background: #0a0b0b; box-shadow: 0 0 0 2px #2c2f2f inset, 0 40px 90px rgba(0,0,0,.6); }
+  #ph { display: none; position: absolute; left: 150px; top: 150px; width: 300px; height: 630px; border-radius: 46px; background: #0a0b0b; box-shadow: 0 0 0 2px #2c2f2f inset, 0 40px 90px rgba(0,0,0,.6); }
   #mscreen { position: absolute; left: 12px; top: 12px; width: 276px; height: 606px; border-radius: 36px; overflow: hidden; background: #fff; }
   #mscreen img { position: absolute; left: 0; top: 0; width: 276px; height: 597px; display: block; }
   #isl { position: absolute; left: 50%; top: 10px; width: 84px; height: 24px; margin-left: -42px; border-radius: 12px; background: #000; z-index: 2; }
@@ -81,6 +81,52 @@ function frameAt(n, t) { const L = FR[n]; let lo = 0, hi = L.length - 1; while (
 const dT = (g, k) => g[0][1] + k, mT = (g, k) => g[1][1] + (k / (g[0][2] - g[0][1])) * (g[1][2] - g[1][1]);
 async function setImg(img, f) { if (img.dataset.f !== f) { img.dataset.f = f; img.src = f; await img.decode().catch(() => {}); } }
 
+
+// camera: si muove sempre, zoom sui dettagli, segue il cursore nel catalogo
+const SX = 288, SY = 148, SW = 1024, SH = 640, sp = (x, y) => [SX + x * SW, SY + y * SH];
+const BASE = { s: 1, fx: 800, fy: 450 };
+function pose(i, k) {
+  const L = LEN[i], q = clamp(k / L, 0, 1), sm = io(q);
+  const P = (s0, s1, a, b) => { const p0 = sp(...a), p1 = sp(...b); return { s: lerp(s0, s1, sm), fx: lerp(p0[0], p1[0], sm), fy: lerp(p0[1], p1[1], sm) }; };
+  switch (i) {
+    case 0: { const z = io(clamp(k / 5.5, 0, 1)); return { s: lerp(1, 1.32, z), fx: 800, fy: lerp(450, 468, z) }; }
+    case 1: return P(1.32, 1.5, [.5, .5], [.38, .42]);
+    case 2: return P(1.12, 1.18, [.55, .5], [.45, .52]);
+    case 3: return P(1.6, 1.68, [.3, .42], [.66, .55]);
+    case 4: return P(1.22, 1.14, [.45, .5], [.55, .5]);
+    case 5: return curPose(k);
+    case 6: return P(1.5, 1.58, [.36, .55], [.46, .45]);
+    case 7: return P(1.1, 1.26, [.5, .5], [.5, .42]);
+    case 8: return P(1.55, 1.48, [.62, .4], [.4, .55]);
+    default: return P(1.32, 1.08, [.5, .45], [.5, .5]);
+  }
+}
+function curPose(k) {
+  const s = 1.55, sc = SW / 1440;
+  if (!CUR) return { s, fx: 800, fy: 468 };
+  const tw = CUR.t0 + SEG[5][0][1] + k; let sx = 0, sy = 0, n = 0;
+  for (const c of CUR.cur) if (Math.abs(c.w - tw) < .9) { sx += c.x; sy += c.y; n++; }
+  let x = .5 * 1440, y = .5 * 900;
+  if (n) { x = sx / n; y = sy / n; }
+  else { let a = CUR.cur[0]; for (const c of CUR.cur) { if (c.w <= tw) a = c; else break; } x = a.x; y = a.y; }
+  const hw = 800 / s, hh = 450 / s;
+  let fx = clamp(SX + x * sc, SX + hw - 40, SX + SW - hw + 40), fy = clamp(SY + y * sc, SY + hh - 30, SY + SH - hh + 30);
+  // all'inizio e alla fine del tratto il cursore pesa meno: si parte larghi
+  const w = io(k / 1.2) * (1 - io((k - LEN[5] + 1.2) / 1.2));
+  return { s: lerp(1.2, s, w), fx: lerp(800, fx, w), fy: lerp(468, fy, w) };
+}
+const mix = (a, b, k) => ({ s: lerp(a.s, b.s, k), fx: lerp(a.fx, b.fx, k), fy: lerp(a.fy, b.fy, k) });
+const TR = 1.0;
+function camAt(t) {
+  if (t < T_IN) return BASE;
+  const u = t - T_IN;
+  if (u >= SITE) return mix(pose(SEG.length - 1, LEN[SEG.length - 1]), BASE, io((u - SITE) / 1.1));
+  const { i, k } = srcAt(u);
+  const cur = pose(i, k);
+  if (i > 0 && k < TR) return mix(pose(i - 1, LEN[i - 1]), cur, io(k / TR));
+  return cur;
+}
+
 window.seek = async function (t) {
   // frase iniziale: una parola ogni 0,32 s
   words.forEach((w, i) => { const k = ease((t - .3 - i * .32) / .55); w.style.transform = `translateY(${(1 - k) * 110}%)`; });
@@ -89,13 +135,14 @@ window.seek = async function (t) {
   // portatile: sale da sotto
   const up = ease((t - 3.5) / 1.9), down = io((t - T_END) / 1.1);
   // avvicinamento lento per tutto il film, si allenta nel finale
-  const z = lerp(1, 1.07, clamp((t - T_IN) / SITE, 0, 1));
-  $('cam').style.transform = `scale(${z})`;
+  const P = camAt(t);
+  $('cam').style.transformOrigin = '0 0';
+  $('cam').style.transform = `translate(${800 - P.fx * P.s}px, ${450 - P.fy * P.s}px) scale(${P.s})`;
   // posizione: portatile al centro, poi a destra con il telefono a sinistra
-  const sp = io((t - T_SPLIT + .6) / 1.2) * (1 - io((t - T_END + .2) / 1.0));
-  $('pc').style.transform = `translate(${sp * 190}px, ${(1 - up) * 820 + down * 900 + sp * 40}px) scale(${1 - sp * .2})`;
+  const spl = 0;
+  $('pc').style.transform = `translate(${spl * 190}px, ${(1 - up) * 820 + down * 900 + spl * 40}px) scale(${1 - spl * .2})`;
   $('pc').style.transformOrigin = '50% 40%';
-  $('ph').style.transform = `translateY(${(1 - sp) * 860}px)`;
+  $('ph').style.transform = `translateY(${(1 - spl) * 860}px)`;
   const u = clamp(t - T_IN, 0, SITE - .001), s = srcAt(u), g = SEG[s.i];
   await setImg($('scr'), frameAt('d:' + g[0][0], dT(g, s.k)));
   const B = $('scr2'), MB = $('mscr2');
