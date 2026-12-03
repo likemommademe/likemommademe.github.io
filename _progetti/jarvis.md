@@ -1,6 +1,7 @@
 ---
 title: "Jarvis, il mio assistente"
 title_en: "Jarvis, my assistant"
+published: false
 categoria: "generative-ai"
 anno: 2026
 copertina: "/assets/uploads/jarvis-copertina.webp"
