@@ -1,7 +1,6 @@
 ---
 title: "Ficacci, i social"
 title_en: "Ficacci, social media"
-published: false
 categoria: branding
 cliente: ficacci
 mansione: Marketing & Creative Designer

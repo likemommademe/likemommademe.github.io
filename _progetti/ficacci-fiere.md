@@ -1,7 +1,6 @@
 ---
 title: "Ficacci, le fiere"
 title_en: "Ficacci, the trade fairs"
-published: false
 categoria: branding
 altre_categorie:
   - motion-design

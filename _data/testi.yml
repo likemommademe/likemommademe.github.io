@@ -172,6 +172,10 @@ progetto:
   cliente: Cliente
   azienda: Azienda
   scuola: Scuola
+  tesi: Tesi
+  personale: Progetto personale
+  per: Per
+  agenzia: Agenzia
   ruolo: Ruolo
   settore: Settore
   categoria: Categoria

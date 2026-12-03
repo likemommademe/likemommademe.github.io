@@ -1,7 +1,6 @@
 ---
 title: "Ficacci, il nuovo sito"
 title_en: "Ficacci, the new website"
-published: false
 categoria: web-design
 altre_categorie:
   - motion-design
