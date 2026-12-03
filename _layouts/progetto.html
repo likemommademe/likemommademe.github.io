@@ -20,7 +20,9 @@ layout: default
       {% if cat %}<li><a href="{{ cat.url | relative_url }}">{{ cat.title }}</a></li>{% endif %}
       {% if page.anno %}<li>{{ page.anno }}</li>{% endif %}
     </ul>
-    <h1 class="cs-hero__t rise"><span>{{ page.title }}</span></h1>
+    {% comment %} La parola più lunga del titolo deve stare nella colonna: con parole lunghe il titolo si rimpicciolisce (vedi .cs-hero__t nel CSS) {% endcomment %}
+    {% assign lw = 0 %}{% assign parole = page.title | split: " " %}{% for w in parole %}{% if w.size > lw %}{% assign lw = w.size %}{% endif %}{% endfor %}
+    <h1 class="cs-hero__t rise" style="--lw: {{ lw }}"><span>{{ page.title }}</span></h1>
     {% if page.sottotitolo %}<p class="cs-hero__p" data-rivela>{{ page.sottotitolo }}</p>{% endif %}
   </div>
   {% if page.copertina %}

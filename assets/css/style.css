@@ -761,7 +761,7 @@ figcaption { padding-top: 8px; color: var(--muted); font-size: var(--t-small); }
 .cs-hero__txt { grid-column: 1 / span 7; }
 .cs-hero__tag { margin-bottom: clamp(20px, 2.4vw, 36px); }
 .cs-hero__tag a:hover { color: var(--fg); }
-.cs-hero__t { font-size: clamp(3.25rem, 1.4rem + 7.2vw, 9.5rem); line-height: .9; letter-spacing: -.045em; }
+.cs-hero__t { --colw: min(52vw, 880px); font-size: min(clamp(3.25rem, 1.4rem + 7.2vw, 9.5rem), calc(var(--colw) / (var(--lw, 8) * .62))); line-height: .9; letter-spacing: -.045em; }
 .cs-hero__p { max-width: 38ch; margin: clamp(20px, 2vw, 32px) 0 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.38; }
 .cs-hero__carre { grid-column: 8 / -1; margin: 0 0 calc(clamp(110px, 15vw, 260px) * -1); aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--placeholder); }
 .cs-hero__carre img { width: 100%; height: 100%; object-fit: cover; }
@@ -1014,6 +1014,7 @@ html.js [data-rivela].is-in { opacity: 1; transform: none; }
 }
 @media (max-width: 760px) {
   .cs-hero { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .cs-hero__t { --colw: 84vw; }
   .cs-hero__txt, .cs-hero__carre { grid-column: 1 / -1; }
   .cs-hero__carre { margin-bottom: -64px; }
   .cs-head > * { grid-column: 1 / -1; }
